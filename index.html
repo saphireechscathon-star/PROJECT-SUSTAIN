@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jalan Kaki di Jatinangor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4ece1,#12173a);--bg2:light-dark(#fffaf3,#1b2150);--ink:light-dark(#1d2350,#f4ece1);--mut:light-dark(#545a7e,#b9b8cf);
+--navy:#2f3870;--deep:light-dark(#2f3870,#0b0f2a);--or:#fd9d24;--gr:#3f7e44;--red:#e5483b;--line:light-dark(#e2d7c6,#2c336b);
+--h:'Unbounded',system-ui,sans-serif;--b:'Nunito',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--b);overflow-x:clip}
+h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:96px 0}
+.kick{font-weight:800;color:var(--or);margin-bottom:10px;font-size:16px}
+.lead{font-size:19px;color:var(--mut);max-width:62ch}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font-family:var(--h);font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+.brand i{width:30px;height:30px;border-radius:8px;background:var(--navy);display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px}
+nav{position:relative;display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:10px 14px;min-height:44px;display:flex;align-items:center;color:var(--mut);text-decoration:none;font-weight:800;font-size:15px;border-radius:10px;transition:color .3s}
+nav a.on{color:var(--ink)}
+nav a:focus-visible,.btn:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#ind{position:absolute;bottom:4px;height:4px;border-radius:4px;background:var(--or);transition:left .45s cubic-bezier(.6,.1,.2,1),width .45s cubic-bezier(.6,.1,.2,1)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--navy);width:0}
+@media(max-width:700px){.brand span{display:none}nav a{padding:10px 10px;font-size:14px}}
+
+/* hero */
+#beranda{padding:56px 0 40px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.meta span{border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;margin:4px 8px 4px 0}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.scene{width:100%;height:auto;border-radius:22px;background:var(--bg2);box-shadow:0 20px 60px -30px rgba(20,25,70,.45)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+
+/* masalah */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.card{background:var(--bg2);border-radius:20px;padding:28px;border:1px solid var(--line)}
+.num{font-family:var(--h);font-size:44px;color:var(--navy);line-height:1;margin-bottom:12px}
+:root[data-theme=dark] .num{color:var(--or)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .num{color:var(--or)}}
+.qs{display:grid;gap:12px;margin-top:36px;counter-reset:q}
+.qs div{display:flex;gap:16px;align-items:center;font-weight:800;font-size:18px}
+.qs div::before{counter-increment:q;content:counter(q);flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--h)}
+
+/* sdg */
+#sdg{background:var(--deep);color:#f4ece1}
+#sdg .lead{color:#c9c8de}
+.sdgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:36px}
+.sdg{border-radius:20px;padding:30px;color:#fff;display:grid;grid-template-columns:auto 1fr;gap:6px 20px}
+.sdg b{font-family:var(--h);font-size:72px;line-height:.9;grid-row:span 2}
+.sdg h3{margin:0;align-self:end}
+.sdg p{grid-column:1/-1;margin:16px 0 0}
+.sdg ul{grid-column:1/-1;margin:8px 0 0;padding-left:20px}
+.s11{background:var(--or);color:#2a1800}.s13{background:var(--gr)}
+.blk{margin-top:28px;font-family:var(--h);font-size:clamp(20px,3vw,28px)}
+.blk em{font-style:normal;color:var(--or)}
+
+/* temuan */
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin:36px 0}
+.big div{border-top:4px solid var(--navy);padding-top:14px}
+:root[data-theme=dark] .big div{border-color:var(--or)}
+.big strong{display:block;font-family:var(--h);font-size:clamp(36px,5vw,52px);line-height:1;color:var(--red)}
+.big span{font-weight:600;color:var(--mut)}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;margin:24px 0 56px}
+figure{margin:0}figure img{border-radius:16px;width:100%;aspect-ratio:16/8;object-fit:cover}
+figcaption{font-weight:800;margin-top:10px}figcaption small{display:block;font-weight:400;color:var(--mut);font-size:15px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-bottom:56px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.track{height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--navy);border-radius:8px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=dark] .fill{background:var(--or)}
+.row b{text-align:right}
+.lk{margin:22px 0}
+.lk p{font-weight:800;margin:0 0 8px}
+.stk{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--line)}
+.stk i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;font-weight:800;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:12px 0 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.note{font-size:14px;color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.tabs button{font:800 15px var(--b);min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+
+/* solusi */
+#solusi{background:var(--bg2);border-block:1px solid var(--line)}
+.main{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center;margin:40px 0 64px}
+.main img{border-radius:20px;border:1px solid var(--line)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.steps li{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--bg);transition:background .4s,transform .4s}
+.steps li.on{background:var(--navy);color:#fff;transform:translateX(6px)}
+.steps li b{font-family:var(--h);flex:none;width:28px}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+.jpo{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.jpo li{padding-left:18px;border-left:4px solid var(--or)}
+.conc{margin-top:64px;background:var(--deep);color:#f4ece1;border-radius:24px;padding:clamp(24px,5vw,48px)}
+.conc .cols{margin-top:24px}
+.conc h3{color:var(--or)}
+.conc ul{padding-left:20px;margin:0}
+
+/* about */
+#about{padding-bottom:40px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px;margin-top:36px}
+.mem{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .3s,box-shadow .3s}
+.mem:hover{transform:translateY(-6px);box-shadow:0 18px 40px -24px rgba(20,25,70,.5)}
+.av{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-family:var(--h);font-size:22px;color:#fff;margin-bottom:16px}
+.mem h3{font-size:16px;margin-bottom:4px}.mem span{color:var(--mut);font-size:15px}
+.course{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--mut)}
+.course b{color:var(--ink)}
+footer{background:var(--deep);color:#c9c8de;padding:28px 0;font-size:15px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+.photos.pad{margin:32px 0 0}
+.photos.fit img{aspect-ratio:auto;object-fit:contain;background:var(--line)}
+.photos.sm{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:20px 0 0}
+.photos.sm figcaption{font-size:15px}
+figure img{cursor:zoom-in;transition:transform .4s}figure img:hover{transform:scale(1.015)}
+.m3d{margin:8px 0 0;background:var(--deep);border-radius:24px;padding:20px;color:#f4ece1}
+.m3d .note{color:#c9c8de;margin:0}
+.m3h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.m3d .btn.alt{color:#f4ece1;border-color:#f4ece1}
+.m3d iframe{display:block;width:100%;height:min(82vh,720px);border:0;border-radius:16px;background:#1d2125}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(8,10,30,.9);display:none;place-items:center;padding:20px;cursor:zoom-out}
+#lb.on{display:grid}
+#lb img{max-width:100%;max-height:82vh;border-radius:12px}
+#lb p{color:#f4ece1;font-weight:800;text-align:center;margin:12px 0 0}
+#lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#f4ece1;color:#1d2350;font:800 22px var(--b);cursor:pointer}
+/* simulation */
+.sim{display:grid;gap:14px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:4px;gap:4px;grid-column:1/-1;justify-self:start;flex-wrap:wrap}
+.seg button,.go{font:800 15px var(--b);min-height:44px;border:0;border-radius:10px;cursor:pointer;padding:0 16px}
+.seg button{background:transparent;color:var(--ink)}
+.seg button[aria-checked=true]{background:var(--bg2);box-shadow:0 2px 8px -4px rgba(0,0,0,.35)}
+.go{background:var(--red);color:#fff;min-height:52px;padding:0 22px;transition:transform .15s,opacity .3s}
+.go:active{transform:scale(.96)}.go:disabled{opacity:.5;cursor:default}
+.seg button:focus-visible,.go:focus-visible,.tabs button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.stat{margin:0;font-weight:800;grid-column:1;grid-row:2}
+.go{grid-column:2;grid-row:2}
+.cmp{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px}
+.cmp div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cmp b{display:block;font-family:var(--h);font-size:13px;margin-bottom:2px}
+.cmp span{color:var(--mut)}
+@media(max-width:520px){.ctl{grid-template-columns:1fr}.go{grid-column:1;grid-row:auto}.stat{grid-row:auto}}
+#pbtn,#ped{cursor:pointer}
+#ped.walk .legs{animation:wk .45s infinite alternate;transform-origin:0 -19px}
+@keyframes wk{from{transform:skewX(14deg)}to{transform:skewX(-14deg)}}
+#pglow{transition:r .2s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#beranda"><i>14</i><span>Kelompok 14</span></a>
+    <nav id="nav" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#temuan">Temuan &amp; Masalah</a>
+      <a href="#solusi">Perumusan Solusi</a>
+      <a href="#about">About Us</a>
+      <span id="ind"></span>
+    </nav>
+  </div>
+  <div id="prog"></div>
+</header>
+
+<main>
+<section id="beranda" data-nav="beranda">
+  <div class="wrap hero">
+    <div class="rv in">
+      <div class="kick">Tugas Besar WI1103 · Pengantar Prinsip Keberlanjutan</div>
+      <h1>Jalan kaki di Jatinangor belum <em>aman</em>.</h1>
+      <p class="lead">Analisis prinsip keberlanjutan pada permasalahan fasilitas pejalan kaki di Jalan Raya Jatinangor: zebra cross yang diabaikan, trotoar yang rusak dan terputus, dan warga yang terpaksa berjalan di bahu jalan.</p>
+      <div class="meta"><span>53 responden</span><span>SDG 11</span><span>SDG 13</span></div>
+      <a class="btn" href="#temuan">Lihat temuan</a><a class="btn alt" href="#solusi">Solusi kami</a>
+    </div>
+    <div class="sim rv in d1">
+    <svg class="scene" id="scene" viewBox="0 0 800 470" role="img" aria-label="Simulasi pelican crossing yang bisa dikendalikan: tekan tombol, lampu berganti, kendaraan berhenti, dan pejalan kaki menyeberang">
+      <rect width="800" height="470" fill="#fdf6ec"/>
+      <path d="M0 150 C120 70 220 60 330 110 C430 50 560 40 800 120 V150 H0Z" fill="#c9d4b8"/>
+      <g fill="#2f3870" opacity=".85">
+        <rect x="30" y="70" width="70" height="80" rx="4"/><rect x="110" y="40" width="54" height="110" rx="4"/><rect x="560" y="56" width="80" height="94" rx="4"/><rect x="650" y="84" width="60" height="66" rx="4"/><rect x="720" y="30" width="56" height="120" rx="4"/>
+      </g>
+      <g fill="#fdf6ec" opacity=".7"><rect x="44" y="84" width="12" height="12"/><rect x="72" y="84" width="12" height="12"/><rect x="44" y="108" width="12" height="12"/><rect x="122" y="56" width="10" height="12"/><rect x="142" y="56" width="10" height="12"/><rect x="122" y="80" width="10" height="12"/><rect x="576" y="72" width="14" height="12"/><rect x="606" y="72" width="14" height="12"/><rect x="734" y="46" width="10" height="12"/><rect x="756" y="70" width="10" height="12"/></g>
+      <g fill="#3f7e44"><circle cx="230" cy="118" r="30"/><circle cx="262" cy="126" r="22"/><circle cx="420" cy="116" r="28"/><circle cx="392" cy="128" r="20"/></g>
+      <rect x="244" y="130" width="6" height="22" fill="#6b4a2b"/><rect x="414" y="128" width="6" height="24" fill="#6b4a2b"/>
+      <rect y="150" width="800" height="36" fill="#d8cdbd"/><rect y="186" width="800" height="6" fill="#b8ab98"/>
+      <rect y="192" width="800" height="186" fill="#3b4052"/>
+      <g fill="#fdf6ec" opacity=".85"><rect x="0" y="283" width="60" height="5"/><rect x="100" y="283" width="60" height="5"/><rect x="200" y="283" width="60" height="5"/><rect x="560" y="283" width="60" height="5"/><rect x="660" y="283" width="60" height="5"/><rect x="760" y="283" width="60" height="5"/></g>
+      <g fill="#fdf6ec"><rect x="380" y="200" width="90" height="13"/><rect x="380" y="224" width="90" height="13"/><rect x="380" y="248" width="90" height="13"/><rect x="380" y="272" width="90" height="13"/><rect x="380" y="296" width="90" height="13"/><rect x="380" y="320" width="90" height="13"/><rect x="380" y="344" width="90" height="13"/></g>
+      <rect x="362" y="196" width="6" height="88" fill="#fdf6ec"/><rect x="482" y="284" width="6" height="90" fill="#fdf6ec"/>
+      <rect y="378" width="800" height="6" fill="#b8ab98"/><rect y="384" width="800" height="86" fill="#d8cdbd"/>
+      <g id="cars"></g>
+      <g id="carpole"><rect x="497" y="92" width="6" height="96" fill="#2f3870"/><rect x="484" y="40" width="32" height="70" rx="8" fill="#1a1d29"/><circle id="lr" cx="500" cy="56" r="9" fill="#e5483b"/><circle id="la" cx="500" cy="76" r="9" fill="#f2c94c"/><circle id="lg" cx="500" cy="96" r="9" fill="#46c06a"/></g>
+      <g id="pedpole"><rect x="506" y="392" width="6" height="64" fill="#2f3870"/><rect x="494" y="392" width="30" height="40" rx="6" fill="#1a1d29"/><circle id="pr" cx="509" cy="404" r="7" fill="#e5483b"/><circle id="pg" cx="509" cy="421" r="7" fill="#46c06a"/>
+        <g id="pbtn" tabindex="-1"><rect x="496" y="436" width="26" height="18" rx="4" fill="#fd9d24"/><circle id="pglow" cx="509" cy="445" r="5" fill="#fff6c8"/></g></g>
+      <g id="ped"><circle cx="0" cy="-58" r="10" fill="#f0c39c"/><path d="M-9 -66 q9 -12 18 0" fill="#1a1d29"/><rect x="-10" y="-47" width="20" height="28" rx="7" fill="#4bb4a7"/><g class="legs"><rect x="-8" y="-20" width="7" height="22" rx="3" fill="#2f3870"/><rect x="1" y="-20" width="7" height="22" rx="3" fill="#2f3870"/></g>
+        <g id="bang" opacity="0"><circle cx="20" cy="-84" r="14" fill="#e5483b"/><text x="20" y="-78" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="18" fill="#fff">!</text></g></g>
+      <text id="cap" x="24" y="452" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#2f3870">Klik tombol kuning di tiang</text>
+    </svg>
+    <div class="ctl">
+      <div class="seg" role="radiogroup" aria-label="Fasilitas penyeberangan">
+        <button role="radio" aria-checked="true" data-m="pel">Pelican crossing</button>
+        <button role="radio" aria-checked="false" data-m="zeb">Hanya zebra cross</button>
+      </div>
+      <button class="go" id="go">Tekan tombol menyeberang</button>
+      <p class="stat" id="status" aria-live="polite"></p>
+      <div class="cmp" id="cmp"></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="masalah" data-nav="beranda">
+  <div class="wrap">
+    <div class="rv"><div class="kick">Masalah</div>
+    <h2>Pejalan kaki tidak mendapat fasilitas yang aman dan nyaman.</h2>
+    <p class="lead">Jatinangor padat oleh mahasiswa, warga, dan kendaraan. Di Jalan Raya Jatinangor, fasilitas pejalan kaki belum menjamin keamanan maupun kenyamanan. Kami merumuskan dua hipotesis masalah.</p></div>
+    <div class="cols" style="margin-top:32px">
+      <div class="card rv d1"><div class="num">01</div><h3>Penyeberangan belum terasa aman</h3><p>Satu-satunya fasilitas yang ada hanyalah zebra cross. Fungsinya kurang efektif karena jalan sangat ramai, pengendara sering tidak mau berhenti, dan letaknya kurang tepat.</p></div>
+      <div class="card rv d2"><div class="num">02</div><h3>Trotoar hilang, rusak, dan terputus</h3><p>Di beberapa bagian jalan trotoar tidak ada sama sekali. Yang ada pun konbloknya berlubang, tidak rata, dan terputus-putus, sehingga pejalan kaki terpaksa berjalan di bahu jalan bersama kendaraan.</p></div>
+    </div>
+    <div class="photos pad">
+      <figure class="rv"><img src="crowd.jpg" alt="Kerumunan mahasiswa memadati kawasan kampus di Jatinangor"><figcaption>Jatinangor padat<small>Ribuan mahasiswa beraktivitas di sekitar kampus setiap hari.</small></figcaption></figure>
+      <figure class="rv d1"><img src="macet.jpg" alt="Kemacetan motor dan mobil di jalan raya"><figcaption>Arus kendaraan yang rapat<small>Motor dan mobil memenuhi badan jalan, menyisakan sedikit ruang bagi pejalan kaki.</small></figcaption></figure>
+    </div>
+    <div class="qs rv">
+      <h3 style="margin:0 0 4px">Kami mempertanyakan:</h3>
+      <div>Bagaimana masalah ini memengaruhi masyarakat?</div>
+      <div>Bagaimana prinsip keberlanjutan dapat diimplementasikan?</div>
+      <div>Apa solusi berkelanjutan yang dapat ditawarkan?</div>
+    </div>
+  </div>
+</section>
+
+<section id="sdg" data-nav="beranda">
+  <div class="wrap">
+    <div class="rv"><div class="kick">Aspek SDGs</div>
+    <h2>Dua tujuan pembangunan berkelanjutan ikut terhambat.</h2>
+    <p class="lead">Fasilitas pejalan kaki yang buruk bukan hanya soal kenyamanan. Ia menahan dua target SDGs sekaligus.</p></div>
+    <div class="sdgs">
+      <div class="sdg s11 rv d1"><b>11</b><h3>Sustainable Cities and Communities</h3><span>Kota dan permukiman berkelanjutan</span>
+        <p>Target kami: ruang mobilitas publik yang aman, inklusif, dan berkelanjutan, termasuk untuk lansia, anak-anak, dan penyandang disabilitas.</p></div>
+      <div class="sdg s13 rv d2"><b>13</b><h3>Climate Action</h3><span>Penanganan perubahan iklim</span>
+        <p>Jalan kaki yang aman mendorong peralihan moda (modal shift) dari kendaraan bermotor ke jalan kaki untuk menekan emisi karbon.</p></div>
+    </div>
+    <p class="blk rv">Saat ini fasilitas pejalan kaki menjadi <em>bottleneck</em> bagi keduanya.</p>
+  </div>
+</section>
+
+<section id="temuan" data-nav="temuan">
+  <div class="wrap">
+    <div class="rv"><div class="kick">Temuan &amp; Masalah</div>
+    <h2>Mayoritas responden merasa tidak aman menyeberang dan berjalan.</h2>
+    <p class="lead">Kami mensurvei 53 responden (46 laki-laki, 7 perempuan) tentang dua ruas: Jalan A di depan Griya dan Jalan B di depan ITB.</p></div>
+    <div class="big">
+      <div class="rv"><strong data-n="87">0%</strong><span>ragu lansia, anak, dan difabel bisa menyeberang dengan aman</span></div>
+      <div class="rv d1"><strong data-n="66">0%</strong><span>sering terpaksa berjalan di badan jalan karena trotoar terhalang</span></div>
+      <div class="rv d2"><strong data-n="74">0%</strong><span>menilai trotoar belum memadai (lebar, rata, tidak rusak)</span></div>
+      <div class="rv d3"><strong data-n="72">0%</strong><span>tidak puas dengan fasilitas pejalan kaki secara keseluruhan</span></div>
+    </div>
+    <div class="photos">
+      <figure class="rv"><img src="jalanA.jpg" alt="Jalan Raya Jatinangor di depan Griya, padat motor dan mobil tanpa trotoar yang jelas"><figcaption>Jalan A · depan Griya<small>Kendaraan dan pedagang memenuhi tepi jalan.</small></figcaption></figure>
+      <figure class="rv d1"><img src="jalanB.jpg" alt="Jalan Raya Jatinangor di depan ITB dengan trotoar sempit"><figcaption>Jalan B · depan ITB<small>Arus kendaraan cepat dan trotoar yang sempit.</small></figcaption></figure>
+    </div>
+
+    <div class="who">
+      <div class="card rv"><h3>Seberapa sering melewati Jalan A dan B (per minggu)</h3><div id="freq"></div></div>
+      <div class="card rv d1"><h3>Perbaikan yang paling dibutuhkan</h3><div id="need"></div><p class="note" style="margin-top:12px">Responden juga menyarankan JPO, lampu merah untuk penyeberangan, hingga perubahan dan pelebaran jalan.</p></div>
+    </div>
+
+    <div class="rv"><h3>Jawaban responden per pernyataan</h3>
+    <p class="note">Skala 1 sampai 5, dari sangat tidak setuju hingga sangat setuju. 53 responden.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="likert"></div>
+    <div class="legend"><span style="--c:#c4392d">1</span><span style="--c:#ec8a6e">2</span><span style="--c:#a9a49a">3</span><span style="--c:#7d86c2">4</span><span style="--c:#2f3870">5</span></div></div>
+  </div>
+</section>
+
+<section id="solusi" data-nav="solusi">
+  <div class="wrap">
+    <div class="rv"><div class="kick">Perumusan Solusi</div>
+    <h2>Pelican crossing di titik penyeberangan padat.</h2>
+    <p class="lead">Kami mengangkat beberapa skenario untuk meluruhkan pusat masalah. Solusi utama dipilih karena efisien biaya, butuh lahan minimal, dan langsung mengatur laju kendaraan.</p></div>
+    <div class="main">
+      <div class="rv"><img src="pelican.jpg" alt="Rancangan 3D pelican crossing dengan zebra cross, lampu lalu lintas, dan ukuran lajur"></div>
+      <div class="rv d1"><span class="tag">Solusi utama</span><h3>Cara kerja pelican crossing</h3>
+        <p>Fasilitas penyeberangan dengan lampu, tombol panggil, bahkan audio, supaya penyeberangan lebih aman. Titiknya kami pilih lewat pengukuran lebar jalan spesifik di Google Maps.</p>
+        <ol class="steps" id="steps">
+          <li><b>1</b><span>Pejalan kaki menekan tombol panggil di tiang.</span></li>
+          <li><b>2</b><span>Lampu kendaraan berubah kuning lalu merah.</span></li>
+          <li><b>3</b><span>Sinyal hijau dan audio menandakan aman menyeberang.</span></li>
+          <li><b>4</b><span>Sinyal berkedip, lalu arus kendaraan kembali jalan.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="rv"><h3>Pemilihan lokasi dan lebar jalan</h3><p class="note">Diukur dengan fitur Measure di Google Maps. Klik gambar untuk memperbesar.</p></div>
+    <div class="photos fit">
+      <figure class="rv"><img src="peta-lokasi.jpg" alt="Citra satelit ruas Jalan Raya Jatinangor dengan garis ukur sepanjang 336,55 meter"><figcaption>Ruas penempatan pelican crossing<small>Panjang ruas yang dianalisis ± 336,55 m.</small></figcaption></figure>
+      <figure class="rv d1"><img src="peta-lebar.jpg" alt="Citra satelit dengan garis ukur lebar jalan 7,99 meter dekat Masjid Al-Amin"><figcaption>Pemilihan lebar jalan spesifik<small>Lebar badan jalan di titik usulan ± 7,99 m, dekat Masjid Jami Al-Amin.</small></figcaption></figure>
+    </div>
+    <div class="m3d rv">
+      <div class="m3h"><div><span class="tag">Rancangan 3D interaktif</span><h3>Coba model 3D pelican crossing</h3><p class="note">Seret untuk memutar, gulir untuk zoom, tekan tombol kuning di tiang, dan atur waktu sinyal di panel samping.</p></div><a class="btn alt" href="model3d.html" target="_blank" rel="noopener">Buka layar penuh</a></div>
+      <iframe src="model3d.html" title="Model 3D pelican crossing" loading="lazy"></iframe>
+    </div>
+
+    <div class="cols" style="margin-top:56px">
+      <div class="card rv"><span class="tag" style="background:var(--or);color:#2a1800">Solusi pendukung</span><h3>Jembatan penyeberangan orang (JPO)</h3>
+        <p>Solusi ini sebenarnya sudah dirumuskan dalam rancangan pemerintah dengan target sekitar wilayah ITB, tetapi posisi pastinya belum diumumkan. Usulan posisi kami:</p>
+        <ol class="jpo"><li>Depan IPDN ke daerah dekat Easton (sepertinya pernah ada, tetapi telah dibongkar).</li><li>Depan ITB sampai daerah Griya (berisiko terhadap rumah warga).</li><li>Dua JPO saling terhubung untuk perempatan ITB dan UNPAD.</li></ol>
+        <div class="photos fit sm">
+          <figure><img src="berita-jpo.jpg" alt="Tangkapan layar berita Koran Gala tentang rencana pembangunan JPO Jatinangor"><figcaption>Berita rencana JPO<small>Sumber: Koran Gala, 20 November 2026.</small></figcaption></figure>
+          <figure><img src="peta-jpo.jpg" alt="Citra satelit perempatan dekat Masjid ITB Jatinangor dengan garis usulan posisi JPO"><figcaption>Calon posisi JPO<small>Sekitar perempatan ITB–UNPAD.</small></figcaption></figure>
+        </div></div>
+      <div class="card rv d1"><span class="tag" style="background:var(--gr)">Solusi normatif</span><h3>Pembenahan koridor pejalan kaki</h3>
+        <ol class="jpo"><li>Revitalisasi dan penertiban trotoar.</li><li>Penempatan petugas lalu lintas.</li><li>Penghijauan koridor pejalan kaki dengan penanaman pohon, untuk keindahan dan kenyamanan.</li></ol></div>
+    </div>
+
+    <div class="conc rv">
+      <h2 style="margin:0">Kesimpulan</h2>
+      <div class="cols">
+        <div><h3>Akar permasalahan</h3><ul><li>Trotoar rusak dan terhalang memaksa warga berjalan di bahu jalan.</li><li>Arus kendaraan berkecepatan tinggi mengancam keselamatan penyeberang.</li></ul></div>
+        <div><h3>Solusi optimal</h3><ul><li>Utama: pelican crossing di titik penyeberangan padat.</li><li>Pendukung: advokasi revitalisasi trotoar inklusif dan penertiban hambatan jalur.</li></ul></div>
+        <div><h3>Dampak SDGs</h3><ul><li>SDG 11: ruang mobilitas publik yang aman, inklusif, dan berkelanjutan.</li><li>SDG 13: modal shift ke jalan kaki untuk menekan emisi karbon.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" data-nav="about">
+  <div class="wrap">
+    <div class="rv"><div class="kick">About Us</div>
+    <h2>Kelompok 14</h2>
+    <p class="lead">Kami mahasiswa kelas K-39 mata kuliah WI1103 Pengantar Prinsip Keberlanjutan yang mengangkat isu fasilitas pejalan kaki di Jatinangor.</p></div>
+    <div class="team" id="team"></div>
+    <div class="course rv"><span><b>Mata kuliah</b> WI1103 Pengantar Prinsip Keberlanjutan</span><span><b>Dosen pengampu</b> Indra Sihar, S.T., M.Sc., Ph.D.</span><span><b>Kelas</b> K-39</span></div>
+  </div>
+</section>
+</main>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Gambar diperbesar"><button aria-label="Tutup">×</button><div><img alt=""><p></p></div></div>
+<footer><div class="wrap">Kelompok 14 · Analisis Prinsip Keberlanjutan pada Permasalahan Fasilitas Pejalan Kaki di Jalan Raya Jatinangor</div></footer>
+
+<script>
+{
+const team=[["Max Lucky Hau","16526095"],["Nauvallo Himawan","16526113"],["Steven William","16526179"],["Gilbert Titus Calvin Marganti Hutapea","19626065"],["Ardinis Arbain Al Fahly","19626173"]];
+const avc=["#2f3870","#e5483b","#fd9d24","#3f7e44","#4bb4a7"];
+const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('');
+document.getElementById('team').innerHTML=team.map(([n,id],i)=>`<div class="mem rv d${i%4}"><div class="av" style="background:${avc[i]}">${ini(n)}</div><h3>${n}</h3><span>NIM ${id}</span></div>`).join('');
+
+const bars=(el,rows,max)=>document.getElementById(el).innerHTML=rows.map(([l,v,p])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill" data-w="${v/max*100}"></div></div><b>${p??v}</b></div>`).join('');
+bars('freq',[["Setiap hari",12],["4–6 kali",14],["3 kali",8],["1–2 kali",13],["Tidak pernah",6]],14);
+bars('need',[["Perlebar trotoar",46],["Zebra cross + lampu",38],["JPO",36],["Tertibkan PKL",34],["Ramah difabel",34],["Penerangan",33]],53);
+
+const L=[
+["Penyeberangan","Saya merasa aman saat menyeberang di Jalan A dan B.",[11,22,16,2,2]],
+["Penyeberangan","Saya sulit menemukan waktu yang tepat untuk menyeberang karena kendaraan terus lewat.",[4,10,10,18,11]],
+["Penyeberangan","Pengendara biasanya mau melambat atau berhenti untuk memberi jalan kepada penyeberang.",[8,20,14,9,2]],
+["Penyeberangan","Saya yakin lansia, anak-anak, dan penyandang disabilitas bisa berjalan dan menyeberang dengan aman.",[31,15,3,1,3]],
+["Penyeberangan","Pada malam hari, saya merasa aman berjalan kaki di sekitar Jalan A dan B.",[10,27,13,2,1]],
+["Trotoar","Trotoar di sekitar Jalan A dan B sudah memadai (cukup lebar, rata, dan tidak rusak).",[17,22,6,6,2]],
+["Trotoar","Saya sering terpaksa berjalan di badan jalan karena trotoar terhalang PKL, kendaraan parkir, tiang, dan sebagainya.",[3,5,10,22,13]],
+["Trotoar","Berjalan kaki di trotoar terasa nyaman (teduh, tidak terlalu panas atau berdebu).",[20,20,9,2,2]],
+["Kepuasan","Secara keseluruhan, saya puas dengan fasilitas pejalan kaki di Jatinangor.",[17,21,9,2,4]]];
+const col=["#c4392d","#ec8a6e","#a9a49a","#7d86c2","#2f3870"];
+const groups=[...new Set(L.map(x=>x[0]))];
+const tabs=document.getElementById('tabs'),lk=document.getElementById('likert');
+tabs.innerHTML=groups.map((g,i)=>`<button role="tab" aria-selected="${i==0}" data-g="${g}">${g}</button>`).join('');
+const show=g=>{
+  lk.innerHTML=L.filter(x=>x[0]==g).map(([,q,v])=>`<div class="lk"><p>${q}</p><div class="stk">${v.map((n,i)=>`<i style="background:${col[i]}" data-w="${n/53*100}" title="${i+1}: ${n} orang">${n>=4?n:''}</i>`).join('')}</div></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>lk.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')));
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g==g));
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.g)});
+let likertShown=false;
+
+// reveal + bars + counters
+const count=el=>{const t=+el.dataset.n,s=performance.now();const f=now=>{const k=Math.min(1,(now-s)/1200);el.textContent=Math.round(t*(1-(1-k)**3))+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+  t.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  t.querySelectorAll('[data-n]').forEach(count);
+  if(t.contains(lk)&&!likertShown){likertShown=true;show(groups[0])}
+  io.unobserve(t)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// scroll spy + sliding indicator
+const nav=document.getElementById('nav'),ind=document.getElementById('ind'),prog=document.getElementById('prog');
+const links=[...nav.querySelectorAll('a')];
+let last='';
+const setActive=id=>{links.forEach(a=>{const on=a.getAttribute('href')=='#'+id;a.classList.toggle('on',on);if(on){ind.style.left=a.offsetLeft+10+'px';ind.style.width=a.offsetWidth-20+'px';if(id!=last){last=id;nav.scrollTo({left:a.offsetLeft-40,behavior:'smooth'})}}})};
+const secs=[...document.querySelectorAll('section[data-nav]')];
+const spy=()=>{const y=scrollY+innerHeight*.35;let cur=secs[0];for(const s of secs)if(s.offsetTop<=y)cur=s;
+  if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=secs[secs.length-1];setActive(cur.dataset.nav);
+  const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%'};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+document.fonts&&document.fonts.ready.then(spy);
+
+// interactive pelican crossing simulation
+
+{
+const q=id=>document.getElementById(id);
+const carsG=q('cars'),ped=q('ped'),bang=q('bang'),btn=q('go'),stat=q('status'),cmp=q('cmp');
+const lights={lr:q('lr'),la:q('la'),lg:q('lg'),pr:q('pr'),pg:q('pg')};
+const COLORS=['#e5483b','#fd9d24','#4bb4a7','#7d86c2','#f2c94c','#f4ece1','#2f3870'];
+const YIELD=0.21; // 21% responden setuju pengendara mau melambat/berhenti
+const STOP=360,Z0=375,Z1=475,HOME=456,FAR=178,PSPEED=78;
+const shape=(c,d)=>d==1
+ ?`<rect x="-124" y="212" width="124" height="52" rx="14" fill="${c}"/><rect x="-92" y="200" width="66" height="30" rx="10" fill="${c}"/><rect x="-82" y="206" width="22" height="18" rx="4" fill="#cfe3f0"/><rect x="-54" y="206" width="22" height="18" rx="4" fill="#cfe3f0"/><circle cx="-92" cy="266" r="12" fill="#1a1d29"/><circle cx="-30" cy="266" r="12" fill="#1a1d29"/><rect x="-8" y="226" width="8" height="10" rx="2" fill="#ffe9a8"/><rect class="brk" x="-126" y="224" width="7" height="12" rx="2" fill="#ff1f1f" opacity="0"/>`
+ :`<rect x="0" y="300" width="130" height="52" rx="14" fill="${c}"/><rect x="28" y="288" width="72" height="30" rx="10" fill="${c}"/><rect x="36" y="294" width="24" height="18" rx="4" fill="#cfe3f0"/><rect x="66" y="294" width="24" height="18" rx="4" fill="#cfe3f0"/><circle cx="30" cy="354" r="12" fill="#1a1d29"/><circle cx="100" cy="354" r="12" fill="#1a1d29"/><rect x="0" y="314" width="8" height="10" rx="2" fill="#ffe9a8"/><rect class="brk" x="125" y="312" width="7" height="12" rx="2" fill="#ff1f1f" opacity="0"/>`;
+const lanes=[{d:1,L:124,cars:[]},{d:-1,L:130,cars:[]}];
+const mk=(lane,p)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');carsG.appendChild(g);
+  const c={p,v:150,vmax:140+Math.random()*50,g,lane,nm:false};paint(c);return c};
+const paint=c=>{c.g.innerHTML=shape(COLORS[Math.floor(Math.random()*COLORS.length)],lanes[c.lane].d);c.yields=Math.random()<YIELD;c.brk=c.g.querySelector('.brk');c.nm=false};
+[[640,330,-40],[820,480,110]].forEach((ps,i)=>ps.forEach(p=>lanes[i].cars.push(mk(i,p))));
+
+let mode='pel',phase='go',pt=0,now=0;
+const P={st:'idle',y:HOME,t0:0,a:1,doneT:0};
+const stats={pel:{n:0,t:0,nm:0},zeb:{n:0,t:0,nm:0}};
+let msg='',msgT=0,bangT=0;
+
+const pedOnRoad=()=>P.st=='walk'||P.st=='hold';
+const laneAt=y=>y>290&&y<392?1:(y<=290&&y>184?0:-1);
+const shouldStop=(c)=>{
+  if(mode=='pel'){if(phase=='amber')return c.p<=318;if(phase=='red'||phase=='flash')return c.p<=STOP+2;return false}
+  return c.yields&&pedOnRoad()&&c.p<=STOP+2;
+};
+const danger=li=>lanes[li].cars.some(c=>c.p-lanes[li].L<=Z1&&c.p>=170&&c.v>25&&!(shouldStop(c)));
+
+function stepCars(dt){
+  lanes.forEach((ln,li)=>{
+    ln.cars.sort((a,b)=>b.p-a.p);
+    ln.cars.forEach((c,i)=>{
+      let target=Infinity;
+      if(i>0)target=ln.cars[i-1].p-ln.L-22;
+      if(shouldStop(c))target=Math.min(target,STOP);
+      // pedestrian physically in this lane: emergency brake
+      if(laneAt(P.y)==li&&pedOnRoad()&&c.p<=Z0-2&&c.p>Z0-170){
+        target=Math.min(target,Z0-6);
+        if(!c.nm&&!shouldStop(c)&&c.v>60){c.nm=true;stats[mode].nm++;bangT=now+1.2;say('Nyaris tertabrak! Pengendara mengerem mendadak.',1.6)}
+      }
+      const want=target==Infinity?c.vmax:Math.max(0,Math.min(c.vmax,(target-c.p)*2.4));
+      c.v+=(want-c.v)*Math.min(1,dt*(want<c.v?6:2));
+      const before=c.p;c.p+=c.v*dt;if(before<=target&&c.p>target)c.p=target;
+      c.brk.setAttribute('opacity',want<c.v-8||c.v<5?1:0);
+      if(c.p-ln.L>880){const last=Math.min(...ln.cars.filter(o=>o!==c).map(o=>o.p-ln.L));c.p=Math.min(last-90-Math.random()*260,-30);c.v=c.vmax;paint(c)}
+      const x=ln.d==1?c.p:850-c.p;c.g.setAttribute('transform',`translate(${x.toFixed(1)} 0)`);
+    });
+  });
+}
+function say(t,d){msg=t;msgT=now+d}
+function press(){
+  if(P.st!='idle')return;
+  P.t0=now;
+  if(mode=='pel'){if(phase=='go'){P.st='wait';phase='wait';pt=0}}
+  else P.st='walk';
+}
+function stepPed(dt){
+  if(P.st=='walk'||P.st=='hold'){
+    const ahead=laneAt(P.y-26),cur=laneAt(P.y);
+    const blocked=ahead>=0&&ahead!==cur&&danger(ahead);
+    P.st=blocked?'hold':'walk';
+    if(P.st=='walk')P.y-=PSPEED*dt;
+    if(P.y<=FAR){P.y=FAR;P.st='done';P.doneT=now;const s=stats[mode];s.n++;s.t=now-P.t0;say(`Sampai di seberang dalam ${s.t.toFixed(1).replace('.',',')} detik.`,2.5)}
+  }
+  if(P.st=='done'){P.a=Math.max(0,1-(now-P.doneT-1)/0.6);if(now-P.doneT>1.8){P.st='idle';P.y=HOME;P.a=1}}
+  ped.setAttribute('transform',`translate(425 ${P.y.toFixed(1)})`);ped.setAttribute('opacity',P.a.toFixed(2));
+  ped.classList.toggle('walk',P.st=='walk');
+  bang.setAttribute('opacity',now<bangT?1:0);
+}
+function stepPhase(dt){
+  if(mode!='pel')return;pt+=dt;
+  if(phase=='wait'&&pt>1){phase='amber';pt=0}
+  else if(phase=='amber'&&pt>1.8){phase='red';pt=0;P.st='walk'}
+  else if(phase=='red'&&P.st!='walk'&&P.st!='hold'&&pt>3){phase='flash';pt=0}
+  else if(phase=='flash'&&pt>1.6){phase='go';pt=0}
+}
+const on=(el,v)=>el.setAttribute('opacity',v?1:.16);
+function render(){
+  const pel=mode=='pel';
+  q('carpole').setAttribute('opacity',pel?1:.25);q('pedpole').setAttribute('opacity',pel?1:.25);
+  on(lights.lg,pel&&(phase=='go'||phase=='wait'));on(lights.la,pel&&phase=='amber');on(lights.lr,pel&&(phase=='red'||phase=='flash'));
+  on(lights.pg,pel&&(phase=='red'||(phase=='flash'&&Math.floor(now*4)%2==0)));on(lights.pr,pel&&!(phase=='red'||phase=='flash'));
+  q('pglow').setAttribute('r',pel&&phase=='wait'?(7+Math.sin(now*12)*2).toFixed(1):5);
+  let t;
+  if(now<msgT)t=msg;
+  else if(pel)t={go:'Lampu kendaraan hijau. Tekan tombol untuk menyeberang.',wait:'Tombol ditekan, lampu segera berganti…',amber:'Lampu kuning, kendaraan mulai melambat.',red:'Lampu kendaraan merah. Aman menyeberang!',flash:'Sinyal berkedip, segera selesaikan menyeberang.'}[phase];
+  else t={idle:'Tanpa lampu. Coba menyeberang, apakah pengendara mau berhenti?',walk:'Menyeberang…',hold:'Kendaraan tidak mau berhenti, menunggu celah…',done:'Sampai di seberang.'}[P.st]||'';
+  if(stat.textContent!==t)stat.textContent=t;
+  btn.disabled=P.st!='idle'||(pel&&phase!='go');
+}
+const fmt=s=>s.n?`${s.t.toFixed(1).replace('.',',')} dtk`:'–';
+function drawCmp(){cmp.innerHTML=[['pel','Pelican crossing'],['zeb','Hanya zebra cross']].map(([k,l])=>`<div><b>${l}</b><span>Waktu terakhir ${fmt(stats[k])} · nyaris tertabrak ${stats[k].nm}×</span></div>`).join('')}
+let lastCmp='';
+let last=0,running=false,visible=true;
+function frame(ts){
+  const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;now+=dt;
+  stepPhase(dt);stepCars(dt);stepPed(dt);render();
+  const k=JSON.stringify(stats);if(k!==lastCmp){lastCmp=k;drawCmp()}
+  if(visible&&!document.hidden)requestAnimationFrame(frame);else{running=false;last=0}
+}
+const start=()=>{if(!running&&visible&&!document.hidden){running=true;requestAnimationFrame(frame)}};
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;start()}).observe(q('scene'));
+document.addEventListener('visibilitychange',start);
+btn.addEventListener('click',press);q('pbtn').addEventListener('click',press);ped.addEventListener('click',press);
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  if(mode==b.dataset.m)return;mode=b.dataset.m;phase='go';pt=0;P.st='idle';P.y=HOME;P.a=1;msgT=0;
+  document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-checked',o===b));
+  btn.textContent=mode=='pel'?'Tekan tombol menyeberang':'Menyeberang sekarang';q('cap').textContent=mode=='pel'?'Klik tombol kuning di tiang':'Klik orangnya untuk menyeberang';
+}));
+drawCmp();render();start();
+}
+
+// lightbox
+{
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+document.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{li.src=im.src;li.alt=im.alt;lp.textContent=im.closest('figure').querySelector('figcaption')?.firstChild?.textContent||'';lb.classList.add('on');lb.querySelector('button').focus()}));
+const close=()=>lb.classList.remove('on');
+lb.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+}
+// pelican steps cycle
+const st=[...document.querySelectorAll('#steps li')];let si=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{st.forEach((l,i)=>l.classList.toggle('on',i==si));si=(si+1)%st.length},1800);
+}
+</script>
+</body>
+</html>
