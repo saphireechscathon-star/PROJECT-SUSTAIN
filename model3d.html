@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
   </div>
   <aside>
     <h1>Pelican crossing</h1>
-    <p class="sub">Ruas jalan 7,5 m dengan simpang jalan samping ± 9 m di sebelah barat zebra. Lalu lintas lajur kiri; dari arah timur, jalan samping adalah belokan ke kanan.</p>
+    <p class="sub">Ruas jalan 7,5 m dengan simpang jalan samping (jalan bengkok) ± 9 m di sebelah barat zebra. Jalan utama satu arah, dari kanan ke kiri (timur ke barat). Jalan bengkok hanya dilalui kendaraan dari ruas kiri yang bergerak ke kanan.</p>
     <div class="status">
       <div class="head" title="Lampu kendaraan"><div class="lamp" id="vR"></div><div class="lamp" id="vA"></div><div class="lamp" id="vG"></div></div>
       <div class="head" title="Lampu pejalan kaki"><div class="lamp" id="pR"></div><div class="lamp" id="pG"></div></div>
@@ -88,7 +88,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
     <label class="r"><span>Kecepatan jalan kaki</span><span id="oV"></span><input type="range" id="sV" min="0.8" max="1.5" step="0.1" value="1.2"></label>
     <label class="r"><span>Kepadatan kendaraan</span><span id="oD"></span><input type="range" id="sD" min="0.5" max="2" step="0.25" value="1"></label>
     <label class="r"><span>Kecepatan simulasi</span><span id="oS"></span><input type="range" id="sS" min="0.5" max="3" step="0.5" value="1"></label>
-    <label class="tg"><input type="checkbox" id="cBox" checked> Kotak kuning di mulut simpang (usulan)</label>
     <label class="tg"><input type="checkbox" id="cDim" checked> Tampilkan ukuran</label>
     <label class="tg"><input type="checkbox" id="cAuto" checked> Pejalan kaki datang otomatis</label>
     <label class="tg"><input type="checkbox" id="cCar" checked> Tampilkan kendaraan</label>
@@ -96,7 +95,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
     <h2>Tata letak lokasi</h2>
     <table>
       <tr><td>Lebar ruas jalan utama</td><td>7,50 m (2 × 3,75)</td></tr>
-      <tr><td>Arah jalan utama</td><td>± 74° (TTL–BBD)</td></tr>
+      <tr><td>Arah jalan utama</td><td>± 74° (TTL–BBD), satu arah ke barat</td></tr>
       <tr><td>Jalan samping, sudut terhadap jalan utama</td><td>± 58°, ke arah utara</td></tr>
       <tr><td>Lebar jalan samping</td><td>± 7 m</td></tr>
       <tr><td>Sudut kerb simpang ke tepi zebra</td><td>± 9,4 m</td></tr>
@@ -108,7 +107,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
     <table>
       <tr><td>Lebar zebra cross</td><td>3,00 m</td></tr>
       <tr><td>Strip zebra / celah</td><td>0,50 / 0,50 m</td></tr>
-      <tr><td>Garis henti (tebal, jarak ke zebra)</td><td>0,30 m · 2,00 m</td></tr>
+      <tr><td>Garis henti (tebal, jarak ke zebra)</td><td>0,30 m · 2,00 m, selebar 2 lajur</td></tr>
       <tr><td>Trotoar, tinggi kerb</td><td>2,50 m · 0,15 m</td></tr>
       <tr><td>Ubin pemandu (taktil)</td><td>0,60 m</td></tr>
       <tr><td>Tinggi lampu kendaraan / pejalan kaki</td><td>3,0 / 2,3 m</td></tr>
@@ -118,10 +117,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 
     <h2>Yang terlihat dari simulasi</h2>
     <ul>
-      <li>Kendaraan dari timur yang belok kanan harus menunggu arus dari barat di antara zebra dan simpang. Ruang tunggunya hanya ± 5 m, cukup untuk satu mobil.</li>
-      <li>Mobil di belakangnya diatur berhenti di garis henti, bukan di atas zebra. Di lapangan ini perlu marka "jangan berhenti di atas zebra" atau kotak kuning.</li>
-      <li>Saat lampu merah, antrean dari barat bisa menutup mulut simpang sehingga kendaraan belok kanan dan kendaraan dari jalan samping terkunci. Usulan kotak kuning (bisa dimatikan di atas) menjaga mulut simpang tetap kosong. Coba matikan dan naikkan kepadatan untuk melihat bedanya.</li>
-      <li>Garis tengah dibuat menerus di sisi timur zebra (dilarang menyalip) dan putus-putus di mulut simpang agar belok kanan tetap boleh.</li>
+      <li>Jalan utama satu arah dari kanan ke kiri dengan dua lajur. Kedua lajur berhenti di satu garis henti saat lampu merah, sehingga pejalan kaki cukup melihat ke satu arah saat menyeberang.</li>
+      <li>Jalan bengkok tidak menerima kendaraan dari jalan utama. Kendaraan di sana datang dari ruas kiri dan bergerak ke kanan, sehingga tidak bersilangan dengan arus di zebra.</li>
+      <li>Setelah zebra, lajur kanan bergabung ke lajur kiri sebelum mulut simpang. Mobil di lajur kanan mengalah dan tidak berhenti di atas zebra.</li>
+      <li>Garis lajur dibuat menerus di dekat zebra (dilarang pindah lajur) dan putus-putus di mulut simpang.</li>
     </ul>
     <p class="note">Waktu sinyal adalah contoh. Sesuaikan dengan volume lalu lintas dan pedoman teknis setempat.</p>
   </aside>
@@ -1191,11 +1190,10 @@ const stage=$('stage');
 if(!window.THREE){$('load').textContent='Pustaka 3D tidak dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.';}
 else{
 /* ---------- geometry constants (road frame: +x = east along main road, -z = north side) ---------- */
-const W=7.5,HW=W/2,LANE=HW,CW=3,HC=CW/2,SW=2.5,KERB=0.15,STOPX=HC+2;
+const W=7.5,HW=W/2,LANE=HW,zEBl=-HW/2,zWBl=HW/2,CW=3,HC=CW/2,SW=2.5,KERB=0.15,STOPX=HC+2;
 const ANG=58*Math.PI/180,CA=Math.cos(ANG),SA=Math.sin(ANG);
 const D=[CA,-SA],NE=[SA,CA];                 // side road outward direction, its east-side normal
 const SRW=7,XE=-10.9,XW=XE-SRW/SA;
-const KX0=-23,KX1=-8.4;                      // yellow box extent on the eastbound lane           // side road edges where they meet the north kerb
 const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k];
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
@@ -1269,33 +1267,28 @@ flat([sidePt(0,1),sidePt(0,62),sidePt(SRW,62),sidePt(SRW,1)],asphalt,-0.004);
 
 // zebra: 8 strips 0.5 m wide with 0.5 m gaps, 3 m long
 for(let i=0;i<8;i++)plane(CW,0.5,white,0,0.012,-HW+0.25+i*1.0);
-// stop lines (0.30 m, 2.0 m before zebra) across own lane
-plane(0.3,LANE,white,-STOPX-0.15,0.012,-LANE/2);
-plane(0.3,LANE,white,STOPX+0.15,0.012,LANE/2);
+// stop line (0.30 m, 2.0 m before zebra) across both westbound lanes: the main road is one-way, east to west
+plane(0.3,W,white,STOPX+0.15,0.012,0);
 // edge lines
 plane(LEN,0.12,white,0,0.011,HW-0.15);
 seg([-LEN/2,-HW+0.15],[arcW[0][0]-1,-HW+0.15],0.12,white,0.011);
 seg([arcE[0][0]+1,-HW+0.15],[LEN/2,-HW+0.15],0.12,white,0.011);
-// main centre line: solid east of the junction (no overtaking near the crossing), broken at the junction
+// lane line: east of the junction both lanes run west (one-way); solid near the crossing (no lane change), broken at the junction
 plane(31,0.12,white,-6+15.5,0.012,0);
 for(let x=-8;x>-LEN/2;x-=6)seg([x,0],[x-3,0],0.12,white,0.012);
 for(let x=28;x<LEN/2;x+=8)seg([x,0],[x+3,0],0.12,white,0.012);
+// lane arrows: one-way westbound east of the junction; west of it the north lane runs east into the bend
+function arrow(x,z,dir){
+  const p=(a,b)=>[x+dir*a,z+b];
+  flat([p(-1.6,-0.08),p(0.6,-0.08),p(0.6,-0.32),p(1.6,0),p(0.6,0.32),p(0.6,0.08),p(-1.6,0.08)],white,0.013);
+}
+[14,34,50].forEach(x=>{arrow(x,zEBl,-1);arrow(x,zWBl,-1);});
+arrow(-40,zWBl,-1);arrow(-52,zWBl,-1);arrow(-36,zEBl,1);arrow(-50,zEBl,1);
 // side road: broken centre line, edge lines, give-way line on the inbound half
 for(let t=5;t<60;t+=6)seg(sidePt(SRW/2,t),sidePt(SRW/2,t+3),0.12,white,0.012);
 seg(sidePt(0.15,4),sidePt(0.15,62),0.1,white,0.011);
 seg(sidePt(SRW-0.15,-1),sidePt(SRW-0.15,62),0.1,white,0.011);
 for(let o=0.2;o<SRW/2-0.2;o+=0.9)seg(sidePt(o,3.1),sidePt(o+0.5,3.1),0.3,white,0.013);
-
-// yellow box (proposal) on the eastbound lane across the junction mouth
-const boxG=new THREE.Group();scene.add(boxG);
-{
-  const ym=M(0xf2c400),z0=-HW+0.35,z1=-0.25,y=0.014,add2=(m)=>{scene.remove(m);boxG.add(m);};
-  [[[KX0,z0],[KX1,z0]],[[KX0,z1],[KX1,z1]],[[KX0,z0],[KX0,z1]],[[KX1,z0],[KX1,z1]]].forEach(([a,b])=>add2(seg(a,b,0.15,ym,y)));
-  for(let x=KX0;x<KX1;x+=1.7){
-    if(x+3.1<=KX1)add2(seg([x,z0],[x+3.1,z1],0.12,ym,y));
-    if(x+3.1<=KX1)add2(seg([x,z1],[x+3.1,z0],0.12,ym,y));
-  }
-}
 
 // sidewalks (raised slabs, rounded corners at the junction)
 const paving=M(0xbfbab2),tact=M(0xf2c400);
@@ -1447,7 +1440,7 @@ function dim(a,b,t,up=0.7){
   dim([14,0.25,-HW],[14,0.25,0],'3,75 m');
   dim([14,0.25,0],[14,0.25,HW],'3,75 m');
   dim([-HC,0.4,HW+SW+0.6],[HC,0.4,HW+SW+0.6],'3,00 m');
-  dim([-STOPX,0.25,-1.2],[-HC,0.25,-1.2],'2,00 m');
+  dim([HC,0.25,-1.2],[STOPX,0.25,-1.2],'2,00 m');
   dim([9,0.4,HW],[9,0.4,HW+SW],'2,50 m');
   dim([XE,0.3,-HW+0.6],[-HC,0.3,-HW+0.6],'± 9,4 m',0.8);
   const a=sidePt(0,18),b=sidePt(SRW,18);dim([a[0],0.3,a[1]],[b[0],0.3,b[1]],'± 7 m');
@@ -1478,20 +1471,16 @@ function makePath(parts){
 }
 const zEB=-LANE/2,zWB=LANE/2;
 const Q=sidePt(SRW-1.75,3),Qend=sidePt(SRW-1.75,52);
-const Y=sidePt(1.75,3.4),Ist=sidePt(1.75,52);
+const MX0=-6,MX1=-17;   // right-hand lane merges into the left-hand lane after the zebra, before the junction
 const P={
-  EB:makePath([{line:[[-62,zEB],[62,zEB]]}]),
-  EBS:makePath([{line:[[-62,zEB],[-27,zEB]]},{bez:[[-27,zEB],[-21,zEB],add(Q,D,-5),Q],v:6},{line:[Q,Qend]}]),
   WB:makePath([{line:[[62,zWB],[-62,zWB]]}]),
-  WBS:makePath([{line:[[62,zWB],[-8,zWB]]},{bez:[[-8,zWB],[-14,zWB],add(Q,D,-5),Q],v:4.2},{line:[Q,Qend]}]),
-  SWB:makePath([{line:[Ist,Y]},{bez:[Y,add(Y,D,-5),[-19,zWB],[-25,zWB]],v:6},{line:[[-25,zWB],[-62,zWB]]}])
+  WB2:makePath([{line:[[62,zEB],[MX0,zEB]]},{bez:[[MX0,zEB],[MX0-5,zEB],[MX1+5,zWB],[MX1,zWB]],v:7},{line:[[MX1,zWB],[-62,zWB]]}]),
+  EBS:makePath([{line:[[-62,zEB],[-27,zEB]]},{bez:[[-27,zEB],[-21,zEB],add(Q,D,-5),Q],v:6},{line:[Q,Qend]}])
 };
 const MOVES=[
-  {k:'EB',n:'Lurus dari barat',c:'#4ea1ff'},
-  {k:'EBS',n:'Dari barat belok kiri ke jalan samping',c:'#a78bfa'},
-  {k:'WB',n:'Lurus dari timur',c:'#22c55e'},
-  {k:'WBS',n:'Dari timur belok kanan ke jalan samping',c:'#f2a900'},
-  {k:'SWB',n:'Dari jalan samping belok kanan ke barat',c:'#f472b6'}
+  {k:'WB',n:'Jalan utama, lajur kiri (kanan ke kiri)',c:'#22c55e'},
+  {k:'WB2',n:'Jalan utama, lajur kanan (bergabung setelah zebra)',c:'#4ea1ff'},
+  {k:'EBS',n:'Dari ruas kiri masuk jalan bengkok (kiri ke kanan)',c:'#f2a900'}
 ];
 $('mv').innerHTML=MOVES.map(m=>`<div><i style="background:${m.c}"></i><span>${m.n}</span><b id="n${m.k}">0</b></div>`).join('');
 const pathG=new THREE.Group();scene.add(pathG);
@@ -1515,19 +1504,12 @@ function makeCar(){
   g.userData={len,brake};return g;
 }
 const inBox=(o,x0,x1,z0,z1)=>o.cx>=x0&&o.cx<=x1&&o.cz>=z0&&o.cz<=z1;
-// give-way rules
-// right turn from the east: give way to moving traffic from the west and to anything leaving the side road
-const yieldWBS=c=>{const f=c.wait>20?0.8:1;return cars.some(o=>o!==c&&(inBox(o,-23,-6,-7.5,-3.9)||(o.v>0.5&&(inBox(o,-23,-6,-3.9,0.5)||inBox(o,-23-35*f,-23,-3.9,0)))));};
-// drivers who have waited long accept shorter gaps
-const yieldSWB=c=>{const f=c.wait>20?0.8:1;return cars.some(o=>o!==c&&(inBox(o,-22.5,-9,-3.9,3.9)||(inBox(o,-27-35*f,-22.5,-3.9,0)&&o.v>0.5)||(inBox(o,-9,-9+30*f,0,3.9)&&o.v>0.5)));};
 // do not stop on the zebra: wait at the stop line if there is no room beyond it
-const noRoomWB=c=>cars.some(o=>o!==c&&o.cz>0&&o.cz<3.9&&o.rx<-HC&&o.rx>-HC-5&&o.v<1.5);
-// yellow box at the junction mouth: westbound-side queue must not stop inside it
-const keepClear=c=>$('cBox').checked&&cars.some(o=>o!==c&&o.cz<0&&o.cz>-3.9&&o.v<2&&o.rx>KX0&&o.rx<KX1+1.5&&o.cx>c.fx);
-P.EB.stops.push({s:P.EB.sAtX(KX0-0.5),keep:keepClear},{s:P.EB.sAtX(-STOPX-0.25),sig:true});
-P.WB.stops.push({s:P.WB.sAtX(STOPX+0.25),sig:true,box:noRoomWB});
-P.WBS.stops.push({s:P.WBS.sAtX(STOPX+0.25),sig:true,box:noRoomWB},{s:P.WBS.sAtX(-8),yld:yieldWBS});
-P.SWB.stops.push({s:Math.hypot(Ist[0]-Y[0],Ist[1]-Y[1]),yld:yieldSWB});
+const noRoom=c=>cars.some(o=>o!==c&&Math.abs(o.cz)<3.9&&o.rx<-HC&&o.rx>-HC-5&&o.v<1.5);
+// right-hand lane gives way to the left-hand lane before merging
+const yieldMerge=c=>cars.some(o=>o!==c&&o.k!=='EBS'&&o.cz>-0.6&&((o.cx>MX1-4&&o.cx<MX0+0.5)||(o.v>0.5&&o.cx>=MX0+0.5&&o.cx<MX0+14&&o.cz>0.6)));
+P.WB.stops.push({s:P.WB.sAtX(STOPX+0.25),sig:true,box:noRoom});
+P.WB2.stops.push({s:P.WB2.sAtX(STOPX+0.25),sig:true,box:noRoom},{s:P.WB2.sAtX(MX0),yld:yieldMerge});
 
 function place(c){
   const f=c.p.pos(c.s),r=c.p.pos(c.s-c.len);
@@ -1541,11 +1523,11 @@ function spawn(key){
   const c={id:carId++,k:key,p,s:0,v:8,vmax:9+rnd()*3,len:m.userData.len,m,done:new Set()};
   place(c);cars.push(c);return true;
 }
-const counts={EB:0,EBS:0,WB:0,WBS:0,SWB:0};
+const counts={WB:0,WB2:0,EBS:0};
 const SRC=[
-  {t:1,f:()=>spawn(rnd()<0.72?'EB':'EBS'),r:[4,8]},
-  {t:2,f:()=>spawn(rnd()<0.6?'WB':'WBS'),r:[4,8]},
-  {t:3,f:()=>spawn('SWB'),r:[8,15]}
+  {t:1,f:()=>spawn('WB'),r:[4,8]},
+  {t:2,f:()=>spawn('WB2'),r:[5,10]},
+  {t:3,f:()=>spawn('EBS'),r:[6,12]}
 ];
 function segDist(p,a,b){const ab=sub(b,a),t=Math.max(0,Math.min(1,dot(sub(p,a),ab)/(dot(ab,ab)||1)));return Math.hypot(p[0]-a[0]-ab[0]*t,p[1]-a[1]-ab[1]*t);}
 function pedOnCrossing(){return peds.some(p=>p.state==='cross'&&Math.abs(p.m.position.z)<HW+0.2);}
@@ -1567,8 +1549,6 @@ function updateCars(dt){
       if(st.sig){
         const red=S.phase==='R'||S.phase==='W'||(S.phase==='F'&&busy)||(S.phase==='A'&&ds>c.v*c.v/(2*4.5));
         if(red||(st.box&&st.box(c)))d=Math.min(d,ds);else if(ds<1)c.done.add(st);
-      }else if(st.keep){
-        if(st.keep(c))d=Math.min(d,ds);else if(ds<0.5)c.done.add(st);
       }else if(st.yld){
         if(st.yld(c))d=Math.min(d,ds);else if(ds<1.5)c.done.add(st);
       }
@@ -1688,14 +1668,13 @@ $('btn').addEventListener('click',()=>press(Math.random()<0.5?-1:1));
 $('cDim').addEventListener('change',e=>dims.visible=e.target.checked);
 $('cCar').addEventListener('change',e=>carsG.visible=e.target.checked);
 $('cPath').addEventListener('change',e=>pathG.visible=e.target.checked);
-$('cBox').addEventListener('change',e=>boxG.visible=e.target.checked);
 
 /* camera presets, given in the road frame */
 const cams={
   'Ikhtisar':[[18,24,22],[-7,0,-4]],
   'Atas (utara di atas)':[[-6,58,-5.99],[-6,0,-6]],
-  'Dari timur, belok kanan':[[30,1.3,zWB],[-12,1.5,-4]],
-  'Dari barat':[[-40,1.3,zEB],[0,1.5,zEB]],
+  'Dari timur (searah arus)':[[30,1.3,0],[-12,1.5,0]],
+  'Dari barat (ke jalan bengkok)':[[-40,1.3,zEB],[-12,1.5,-6]],
   'Dari jalan samping':[[sidePt(1.75,30)[0],1.3,sidePt(1.75,30)[1]],[-8,1.2,0]],
   'Pejalan kaki':[[-0.4,1.6,HW+1.8],[0.3,1.2,-HW-1]]
 };
