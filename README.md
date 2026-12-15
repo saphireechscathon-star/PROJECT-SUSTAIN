@@ -16,7 +16,7 @@ Isi situs:
 | `index.html` | Halaman utama |
 | `model3d.html` | Model 3D pelican crossing (Three.js), juga ditampilkan di halaman utama |
 | `*.jpg` | Foto dan peta yang dipakai di halaman |
-| `vendor/` | Three.js r128 dan OrbitControls (lisensi MIT) agar model 3D tidak bergantung pada CDN |
+| `three.min.js`, `OrbitControls.js` | Three.js r128 (lisensi MIT, lihat `three-LICENSE.txt`) untuk model 3D; jika tidak ada, model 3D otomatis memuat dari CDN |
 
 ## Menjalankan secara lokal
 
